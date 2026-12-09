@@ -2,6 +2,8 @@
 
 Find out which Claude users can move to Microsoft 365 Copilot without losing capability, using how they actually use Claude and the licenses they already have.
 
+> **Requires Claude Enterprise.** The Claude Analytics API this tool reads is available only to Enterprise organizations. Team, Pro, Max and Console (API) plans aren't supported. See [Supported Claude plans](#supported-claude-plans).
+
 MigrateTo-Copilot is a Windows tool for Microsoft 365 admins and partners. It reads per-user activity from the **Claude Enterprise Analytics API** and scores how much each person depends on Claude-specific features: Claude Code, Cowork agent tasks, skills, connectors, Projects and more. It then matches that against **Microsoft 365 license data** and sorts each person into one of three groups:
 
 | Recommendation | Who | Typical licensing action |
@@ -93,6 +95,18 @@ GitHub Actions builds, tests and packages on every push. To sign the executables
 | `src/MigrateToCopilot.Cli` | Command line tool |
 | `tests/MigrateToCopilot.Tests` | Dependency-free test runner |
 | `docs/` | Setup, scoring and security notes |
+
+## Supported Claude plans
+
+| Claude plan | Supported | Why |
+|---|---|---|
+| **Enterprise** | ✅ Yes | The Analytics API (`/v1/organizations/analytics/users`) is available to Enterprise organizations, with a `read:analytics` key created by an org owner. |
+| **Team** | ❌ No | Team organizations can't use the Analytics API or the Admin API. |
+| **Pro / Max** (individual) | ❌ No | Individual plans have no organization-wide admin analytics. |
+| **Console (API)** | ❌ No | Console organizations have Claude Code analytics only, with no per-user chat or Cowork activity. |
+| **Claude through AWS, Google Cloud or Microsoft Foundry** | ❌ No | Usage is reported by the cloud provider, not the Claude Analytics API. |
+
+Without an Enterprise org, you can still run the **Demo data** mode to see how the tool and its report work.
 
 ## Limits
 
