@@ -20,6 +20,12 @@ The output is an interactive HTML report, an Excel workbook, and a CSV for Power
 - **Microsoft 365 (optional):** users, departments, license assignments, and optionally Copilot last-activity dates. Read-only.
 - Everything runs on the admin's PC. Nothing is sent anywhere except the Claude and Microsoft APIs. See [docs/SECURITY.md](docs/SECURITY.md).
 
+## Status: looking for testers
+
+So far the tool has only run on its built-in mock/demo data, which copies the documented response format of the Claude Enterprise Analytics API. It hasn't been run against a real Claude Enterprise org yet. I'd greatly appreciate it if someone running Claude Enterprise could test it.
+
+Your first run with a real key will confirm it end to end. If anything doesn't parse, the raw response is saved as `claude-activity_*.json` next to the report. Please send it to me, or attach it to a [GitHub issue](../../issues), to help debug the app. The file contains users' email addresses, so replace them with placeholders before sharing it.
+
 ## Download the .exe files
 
 Download `MigrateToCopilot-win-x64.zip` from the latest release: https://github.com/MichaelKMorrison/MigrateTo-Copilot/releases/latest
