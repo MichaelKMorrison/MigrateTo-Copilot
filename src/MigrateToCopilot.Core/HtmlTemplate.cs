@@ -50,6 +50,9 @@ internal static class HtmlTemplate
   td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
   tr.u:hover{background:#f7f9fc;cursor:pointer}
   .tablewrap{max-height:620px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+  #depts thead th{background:#0078D4;color:#fff;border-bottom-color:#0078D4;cursor:default}
+  #depts tbody tr:nth-child(even) td{background:#f2f2f2}
+  #depts td.nz{font-weight:700}
   .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
   .pill.Move{background:#e3f5ec;color:var(--move)} .pill.Review{background:#fdf3d7;color:#946700} .pill.Keep{background:#efe8fb;color:var(--keep)}
   .muted{color:var(--muted)}
@@ -156,7 +159,7 @@ const depts = {};
 users.forEach(u => { const d = u.department || "(none)"; (depts[d] ||= {n:0,Move:0,Review:0,Keep:0,cand:0}); depts[d].n++; depts[d][u.tier]++; if (u.opportunity==="Copilot license candidate") depts[d].cand++; });
 document.getElementById("depts").innerHTML = `<thead><tr><th>Department</th><th>Users</th><th>Move</th><th>Review</th><th>Keep</th>${D.hasLicenseData?"<th>Copilot license candidates</th>":""}</tr></thead><tbody>` +
   Object.entries(depts).sort((a,b)=>b[1].n-a[1].n).map(([d,v]) =>
-   `<tr><td>${esc(d)}</td><td>${v.n}</td><td>${v.Move}</td><td>${v.Review}</td><td>${v.Keep}</td>${D.hasLicenseData?`<td>${v.cand}</td>`:""}</tr>`).join("") + "</tbody>";
+   `<tr><td>${esc(d)}</td><td>${v.n}</td>${[v.Move,v.Review,v.Keep].map(n=>`<td${n?' class="nz"':""}>${n}</td>`).join("")}${D.hasLicenseData?`<td>${v.cand}</td>`:""}</tr>`).join("") + "</tbody>";
 
 // Filters
 const fOpp = document.getElementById("fOpp"), fDept = document.getElementById("fDept"), fTier = document.getElementById("fTier"), q = document.getElementById("q");
