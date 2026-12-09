@@ -181,9 +181,9 @@ Test("Writes all four report files", () =>
     var r = Analyzer.Analyze(ClaudeAnalyticsClient.Parse(json), lic, new AppSettings(), "t", new DateOnly(2026, 1, 1), new DateOnly(2026, 4, 1));
     var f = ReportWriter.WriteAll(r, dir);
     True(new[] { f.Html, f.Excel, f.Csv, f.Json }.All(File.Exists), "files exist");
-    using var zip = System.IO.Compression.ZipFile.OpenRead(f.Excel);
-    True(zip.GetEntry("xl/worksheets/sheet2.xml") != null, "users sheet in xlsx");
-    Directory.Delete(dir, true);
+    using (var zip = System.IO.Compression.ZipFile.OpenRead(f.Excel))
+        True(zip.GetEntry("xl/worksheets/sheet2.xml") != null, "users sheet in xlsx");
+    Directory.Delete(dir, true); // the workbook must be closed first on Windows
 });
 
 Test("Settings round-trip and defaults", () =>
