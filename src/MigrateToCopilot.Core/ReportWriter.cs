@@ -55,7 +55,7 @@ public static class ReportWriter
         var sum = x.AddSheet("Summary");
         sum.HeaderRow = false;
         sum.Widths = new[] { 42.0, 60.0 };
-        sum.Add("MigrateTo-Copilot: Claude to Microsoft 365 Copilot opportunity report");
+        sum.Add("Claude Enterprise to Microsoft 365 Copilot: opportunity report");
         sum.Add("Generated", r.GeneratedUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture));
         sum.Add("Usage period", $"{r.PeriodStart} to {r.PeriodEnd}");
         sum.Add("Claude data source", r.ClaudeSource);

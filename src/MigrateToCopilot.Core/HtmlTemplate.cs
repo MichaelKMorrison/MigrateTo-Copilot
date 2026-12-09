@@ -9,7 +9,7 @@ internal static class HtmlTemplate
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude to Copilot opportunity report</title>
+<title>Claude Enterprise to Microsoft 365 Copilot: opportunity report</title>
 <style>
   :root{--bg:#f5f7fa;--card:#fff;--ink:#1b2430;--muted:#5b6675;--line:#e3e8ef;--accent:#1f6fd1;
         --move:#1a8f5a;--review:#c78a00;--keep:#7a4fd6;--warn:#b54708;--radius:10px}
@@ -72,7 +72,7 @@ internal static class HtmlTemplate
 </head>
 <body>
 <header>
-  <h1>Claude to Microsoft 365 Copilot: opportunity report</h1>
+  <h1>Claude Enterprise to Microsoft 365 Copilot: opportunity report</h1>
   <div class="meta" id="meta"></div>
 </header>
 <main>
