@@ -6,6 +6,8 @@ on:
     tags: [ 'v*' ]
   pull_request:
   workflow_dispatch:
+  release:
+    types: [ published ]
 
 permissions:
   contents: write   # only used to publish a release when a v* tag is pushed
@@ -77,8 +79,16 @@ jobs:
           name: demo-report
           path: demo-report/
 
-      - name: Publish release (tags only)
-        if: startsWith(github.ref, 'refs/tags/v')
+      # A release published on GitHub gets the zip attached to it.
+      - name: Attach zip to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" MigrateToCopilot-win-x64.zip --clobber
+
+      # Pushing a v* tag creates the release and attaches the zip.
+      - name: Create release from tag
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "${{ github.ref_name }}" MigrateToCopilot-win-x64.zip --title "${{ github.ref_name }}" --generate-notes

@@ -76,7 +76,7 @@ dotnet publish src/MigrateToCopilot.App -c Release -r win-x64 -o out/app   # sin
 
 The core library has **no third-party dependencies**: Graph calls, Entra sign-in (OAuth 2.0 with PKCE), CSV and Excel output are all plain .NET, which keeps security reviews short.
 
-GitHub Actions builds, tests and packages on every push. To sign the executables, add `SIGNING_CERT_BASE64` and `SIGNING_CERT_PASSWORD` repository secrets. Push a `v*` tag to publish a release.
+GitHub Actions builds, tests and packages on every push. To sign the executables, add `SIGNING_CERT_BASE64` and `SIGNING_CERT_PASSWORD` repository secrets. Publish a release on GitHub (or push a `v*` tag) and the build attaches the .exe zip to it.
 
 | Folder | Contents |
 |---|---|
