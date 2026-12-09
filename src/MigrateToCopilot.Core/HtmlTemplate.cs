@@ -159,7 +159,7 @@ const depts = {};
 users.forEach(u => { const d = u.department || "(none)"; (depts[d] ||= {n:0,Move:0,Review:0,Keep:0,cand:0}); depts[d].n++; depts[d][u.tier]++; if (u.opportunity==="Copilot license candidate") depts[d].cand++; });
 document.getElementById("depts").innerHTML = `<thead><tr><th>Department</th><th>Users</th><th>Move</th><th>Review</th><th>Keep</th>${D.hasLicenseData?"<th>Copilot license candidates</th>":""}</tr></thead><tbody>` +
   Object.entries(depts).sort((a,b)=>b[1].n-a[1].n).map(([d,v]) =>
-   `<tr><td>${esc(d)}</td><td>${v.n}</td>${[v.Move,v.Review,v.Keep].map(n=>`<td${n?' class="nz"':""}>${n}</td>`).join("")}${D.hasLicenseData?`<td>${v.cand}</td>`:""}</tr>`).join("") + "</tbody>";
+   `<tr><td>${esc(d)}</td><td>${v.n}</td>${[v.Move,v.Review,v.Keep].map(n=>`<td${n?' class="nz"':""}>${n}</td>`).join("")}${D.hasLicenseData?`<td${v.cand?' class="nz"':""}>${v.cand}</td>`:""}</tr>`).join("") + "</tbody>";
 
 // Filters
 const fOpp = document.getElementById("fOpp"), fDept = document.getElementById("fDept"), fTier = document.getElementById("fTier"), q = document.getElementById("q");
