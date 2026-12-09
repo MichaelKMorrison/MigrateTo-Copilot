@@ -18,9 +18,9 @@ jobs:
     env:
       SIGNING_CERT_BASE64: ${{ secrets.SIGNING_CERT_BASE64 }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '8.0.x'
 
@@ -69,26 +69,28 @@ jobs:
           Copy-Item docs -Recurse package/docs
           Compress-Archive -Path package/* -DestinationPath MigrateToCopilot-win-x64.zip -Force
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: MigrateToCopilot-win-x64
           path: MigrateToCopilot-win-x64.zip
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: demo-report
           path: demo-report/
 
-      # A release published on GitHub gets the zip attached to it.
+      # Publishing a release on GitHub (or pushing a v* tag) attaches the zip to that release.
+      # Both events fire for a release made in the GitHub UI, so this step is safe to run twice.
       - name: Attach zip to release
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v'))
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" MigrateToCopilot-win-x64.zip --clobber
-
-      # Pushing a v* tag creates the release and attaches the zip.
-      - name: Create release from tag
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "${{ github.ref_name }}" MigrateToCopilot-win-x64.zip --title "${{ github.ref_name }}" --generate-notes
+          TAG: ${{ github.event.release.tag_name || github.ref_name }}
+        shell: pwsh
+        run: |
+          gh release view $env:TAG *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $env:TAG MigrateToCopilot-win-x64.zip --title $env:TAG --generate-notes
+          } else {
+            gh release upload $env:TAG MigrateToCopilot-win-x64.zip --clobber
+          }
