@@ -1,0 +1,113 @@
+{
+  "entraClientId": "00000000-0000-0000-0000-000000000000",
+  "entraTenant": "organizations",
+  "includeCopilotUsage": true,
+  "lookbackDays": 90,
+  "claudeSeatMonthlyCost": 0,
+  "copilotSeatMonthlyCost": 0,
+  "currency": "USD",
+  "pseudonymizeUsers": false,
+  "tiers": {
+    "moveMaxScore": 1,
+    "reviewMaxScore": 4,
+    "inactiveMaxMessages": 10,
+    "lightMaxMessages": 200,
+    "moderateMaxMessages": 1000
+  },
+  "copilotDetection": {
+    "servicePlanPrefixes": [
+      "M365_COPILOT"
+    ],
+    "skuPartNumberContains": [
+      "Microsoft_365_Copilot",
+      "COPILOT_FOR_BUSINESS",
+      "M365_COPILOT"
+    ],
+    "licenseNameContains": [
+      "Microsoft 365 Copilot",
+      "Copilot for Microsoft 365",
+      "Copilot Business",
+      "and Copilot"
+    ],
+    "exclude": [
+      "Copilot Studio",
+      "COPILOT_STUDIO",
+      "Copilot Chat",
+      "Copilot Credit"
+    ],
+    "extraSkuIds": []
+  },
+  "rules": [
+    {
+      "name": "Claude Code",
+      "metric": "derived.code_sessions",
+      "threshold": 3,
+      "points": 5,
+      "reason": "Uses Claude Code for software development"
+    },
+    {
+      "name": "Cowork",
+      "metric": "derived.cowork_sessions",
+      "threshold": 3,
+      "points": 4,
+      "reason": "Runs multi-step Cowork agent tasks"
+    },
+    {
+      "name": "Claude Science",
+      "metric": "derived.science_sessions",
+      "threshold": 1,
+      "points": 4,
+      "reason": "Uses Claude Science for research work"
+    },
+    {
+      "name": "Claude Design",
+      "metric": "derived.design_sessions",
+      "threshold": 3,
+      "points": 3,
+      "reason": "Uses Claude Design"
+    },
+    {
+      "name": "Skills",
+      "metric": "derived.distinct_skills",
+      "threshold": 2,
+      "points": 2,
+      "reason": "Relies on Claude skills"
+    },
+    {
+      "name": "Connectors",
+      "metric": "derived.distinct_connectors",
+      "threshold": 2,
+      "points": 2,
+      "reason": "Connects Claude to other apps and data"
+    },
+    {
+      "name": "Plugins",
+      "metric": "derived.distinct_plugins",
+      "threshold": 1,
+      "points": 1,
+      "reason": "Uses Claude plugins"
+    },
+    {
+      "name": "Projects",
+      "metric": "derived.projects_used",
+      "threshold": 3,
+      "points": 2,
+      "reason": "Works across several Claude Projects"
+    },
+    {
+      "name": "Artifacts",
+      "metric": "derived.artifacts",
+      "threshold": 10,
+      "points": 1,
+      "reason": "Builds many artifacts (documents, apps, visuals)"
+    },
+    {
+      "name": "Heavy chat",
+      "metric": "derived.chat_messages",
+      "threshold": 1000,
+      "points": 1,
+      "reason": "Very heavy chat use"
+    }
+  ],
+  "hasEntraClientId": false
+}

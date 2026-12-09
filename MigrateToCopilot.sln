@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{0F8AE03E-FD5B-4E3C-869F-710D0114CB76}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MigrateToCopilot.Core", "src\MigrateToCopilot.Core\MigrateToCopilot.Core.csproj", "{987A1636-C760-4D8B-9A5A-8172A922D595}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MigrateToCopilot.Cli", "src\MigrateToCopilot.Cli\MigrateToCopilot.Cli.csproj", "{3287A685-9D3B-4083-A9F5-053AFC323E91}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{A1A2A88F-94CA-47BF-85F1-C51CDD26F78A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MigrateToCopilot.Tests", "tests\MigrateToCopilot.Tests\MigrateToCopilot.Tests.csproj", "{62100FEA-E453-4BEF-8337-79CE62DFC808}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MigrateToCopilot.App", "src\MigrateToCopilot.App\MigrateToCopilot.App.csproj", "{1950D03A-76E3-48DF-AFE6-449B7C4C157B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{987A1636-C760-4D8B-9A5A-8172A922D595}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{987A1636-C760-4D8B-9A5A-8172A922D595}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{987A1636-C760-4D8B-9A5A-8172A922D595}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{987A1636-C760-4D8B-9A5A-8172A922D595}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3287A685-9D3B-4083-A9F5-053AFC323E91}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3287A685-9D3B-4083-A9F5-053AFC323E91}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3287A685-9D3B-4083-A9F5-053AFC323E91}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3287A685-9D3B-4083-A9F5-053AFC323E91}.Release|Any CPU.Build.0 = Release|Any CPU
+		{62100FEA-E453-4BEF-8337-79CE62DFC808}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{62100FEA-E453-4BEF-8337-79CE62DFC808}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{62100FEA-E453-4BEF-8337-79CE62DFC808}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{62100FEA-E453-4BEF-8337-79CE62DFC808}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1950D03A-76E3-48DF-AFE6-449B7C4C157B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1950D03A-76E3-48DF-AFE6-449B7C4C157B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1950D03A-76E3-48DF-AFE6-449B7C4C157B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1950D03A-76E3-48DF-AFE6-449B7C4C157B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{1950D03A-76E3-48DF-AFE6-449B7C4C157B} = {0F8AE03E-FD5B-4E3C-869F-710D0114CB76}
+		{987A1636-C760-4D8B-9A5A-8172A922D595} = {0F8AE03E-FD5B-4E3C-869F-710D0114CB76}
+		{3287A685-9D3B-4083-A9F5-053AFC323E91} = {0F8AE03E-FD5B-4E3C-869F-710D0114CB76}
+		{62100FEA-E453-4BEF-8337-79CE62DFC808} = {A1A2A88F-94CA-47BF-85F1-C51CDD26F78A}
+	EndGlobalSection
+EndGlobal

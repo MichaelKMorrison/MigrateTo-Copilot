@@ -1,0 +1,84 @@
+# MigrateTo-Copilot
+
+Find out which Claude users can move to Microsoft 365 Copilot without losing capability, using how they actually use Claude and the licenses they already have.
+
+MigrateTo-Copilot is a Windows tool for Microsoft 365 admins and partners. It reads per-user activity from the **Claude Enterprise Analytics API** and scores how much each person depends on Claude-specific features: Claude Code, Cowork agent tasks, skills, connectors, Projects and more. It then matches that against **Microsoft 365 license data** and sorts each person into one of three groups:
+
+| Recommendation | Who | Typical licensing action |
+|---|---|---|
+| **Move** | Mostly chat, mostly inside Office apps, or inactive | Give a Copilot license (or use one they already have) and free the Claude seat |
+| **Review** | Uses a few Claude-only features | Ask the user before changing anything |
+| **Keep** | Developers, agent builders, heavy skill and connector users | Keep Claude; reclaim Copilot if they don't use it |
+
+The output is an interactive HTML report, an Excel workbook, and a CSV for Power BI, plus an estimate of license savings.
+
+![Report overview](docs/images/report.png)
+
+## What it reads, and what it doesn't
+
+- **Claude:** activity *counts* per user (messages, sessions, skills used, and so on) from the Analytics API. It never reads conversation content.
+- **Microsoft 365 (optional):** users, departments, license assignments, and optionally Copilot last-activity dates. Read-only.
+- Everything runs on the admin's PC. Nothing is sent anywhere except the Claude and Microsoft APIs. See [docs/SECURITY.md](docs/SECURITY.md).
+
+## Quick start
+
+1. Download `MigrateToCopilot-win-x64.zip` from the latest [release](../../releases), or the build artifact from [Actions](../../actions), and unzip it.
+2. Run `MigrateToCopilot.exe`. It's self-contained, so no .NET install is needed.
+3. Pick **Demo data** and select **Run analysis** to see a sample report.
+
+For a real tenant:
+
+| Step | What you need |
+|---|---|
+| **1. Claude usage** | A Claude **Enterprise** org, and an Analytics API key with the `read:analytics` scope, created by an org owner in claude.ai. |
+| **2. Licenses** (choose one) | **Connect to Microsoft 365:** admin sign-in with one-time consent ([setup](docs/ENTRA-SETUP.md)).<br>**Import license CSV:** the admin center's *Active users* export, with no consent needed ([format](docs/LICENSE-CSV.md)).<br>**Skip:** Claude usage only. |
+| **3. Options** | Monthly seat costs (for the savings estimate), output folder, pseudonymization. |
+
+The Claude API key stays in memory and is never saved. Each run also saves the raw Claude usage as `claude-activity_*.json`, so you can re-run with different rules without calling the API again.
+
+## Command line
+
+`MigrateToCopilot.Cli.exe` does the same thing in scripts:
+
+```powershell
+MigrateToCopilot.Cli --demo
+$env:CLAUDE_ANALYTICS_API_KEY = "<key>"
+MigrateToCopilot.Cli --license-csv users.csv --copilot-seats 300 --claude-cost 30 --copilot-cost 30
+MigrateToCopilot.Cli --graph --out C:\Reports          # device-code sign-in to Microsoft 365
+MigrateToCopilot.Cli --claude-json claude-activity_20260910-20261208.json --license-csv users.csv
+```
+
+Run `MigrateToCopilot.Cli --help` for all options.
+
+## Tuning the scoring
+
+Rules, thresholds, Copilot license detection and costs live in `MigrateToCopilot.settings.json` next to the .exe. It's created on first run; a copy is in [samples/](samples/MigrateToCopilot.settings.json). In the app, **Edit scoring rules…** opens it. See [docs/SCORING.md](docs/SCORING.md) for how scores work and every metric you can use.
+
+## Building from source
+
+Requires the .NET 8 SDK on Windows.
+
+```powershell
+dotnet build MigrateToCopilot.sln -c Release
+dotnet run --project tests/MigrateToCopilot.Tests             # tests
+dotnet publish src/MigrateToCopilot.App -c Release -r win-x64 -o out/app   # single .exe
+```
+
+The core library has **no third-party dependencies**: Graph calls, Entra sign-in (OAuth 2.0 with PKCE), CSV and Excel output are all plain .NET, which keeps security reviews short.
+
+GitHub Actions builds, tests and packages on every push. To sign the executables, add `SIGNING_CERT_BASE64` and `SIGNING_CERT_PASSWORD` repository secrets. Push a `v*` tag to publish a release.
+
+| Folder | Contents |
+|---|---|
+| `src/MigrateToCopilot.Core` | API clients, CSV import, scoring, report writers |
+| `src/MigrateToCopilot.App` | Windows desktop app (WinForms) |
+| `src/MigrateToCopilot.Cli` | Command line tool |
+| `tests/MigrateToCopilot.Tests` | Dependency-free test runner |
+| `docs/` | Setup, scoring and security notes |
+
+## Limits
+
+- Usage counts show *how* people use Claude, not how valuable the work is. Confirm Review and borderline Move users with the people themselves before changing licenses.
+- Claude and Microsoft 365 accounts are matched by email. Users with different addresses show as *Not found in Microsoft 365*.
+- Copilot features differ by license and change often. Check that the capabilities a group relies on are available in the customer's Copilot plan.
+- The Analytics API data lags about a day.

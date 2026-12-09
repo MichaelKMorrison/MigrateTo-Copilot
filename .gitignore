@@ -1,0 +1,15 @@
+bin/
+obj/
+out/
+package/
+*.user
+.vs/
+.vscode/
+*.zip
+
+# Run output can contain customer data: never commit it.
+reports/
+demo-report/
+claude-activity_*.json
+MigrateToCopilot-Report_*
+/src/**/MigrateToCopilot.settings.json
