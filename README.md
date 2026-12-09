@@ -22,19 +22,17 @@ The output is an interactive HTML report, an Excel workbook, and a CSV for Power
 
 ## Download the .exe files
 
-The .exe files are in the GitHub build output: https://github.com/MichaelKMorrison/MigrateTo-Copilot/actions/runs/48408445852
+Download `MigrateToCopilot-win-x64.zip` from the latest release: https://github.com/MichaelKMorrison/MigrateTo-Copilot/releases/latest
 
-To get them:
-
-1. Open that link while signed in to GitHub.
-2. Scroll down to **Artifacts** and click **MigrateToCopilot-win-x64**. That downloads a zip of about 97 MB.
+1. Open that link (no GitHub sign-in needed for a public repo).
+2. Under **Assets**, click **MigrateToCopilot-win-x64.zip** (about 97 MB).
 3. Unzip it. Inside are `MigrateToCopilot.exe` (the desktop app) and `MigrateToCopilot.Cli.exe`, plus the settings file, the CSV template and the docs.
 
-Build downloads expire after 90 days. Each push creates a new one under [Actions](../../actions).
+Release downloads don't expire. Builds of unreleased changes are under [Actions](../../actions) › a build › **Artifacts** (signed-in users only, kept for 90 days).
 
 ## Quick start
 
-1. Download and unzip `MigrateToCopilot-win-x64.zip` (see above), or get it from the latest [release](../../releases).
+1. Download and unzip `MigrateToCopilot-win-x64.zip` (see above).
 2. Run `MigrateToCopilot.exe`. It's self-contained, so no .NET install is needed.
 3. Pick **Demo data** and select **Run analysis** to see a sample report.
 
