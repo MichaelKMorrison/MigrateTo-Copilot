@@ -14,6 +14,8 @@ The output is an interactive HTML report, an Excel workbook, and a CSV for Power
 
 ![Report overview](docs/images/report.png)
 
+**[Open the live demo report](https://michaelkmorrison.github.io/MigrateTo-Copilot/demo/)** (fictional Contoso data).
+
 ## What it reads, and what it doesn't
 
 - **Claude:** activity *counts* per user (messages, sessions, skills used, and so on) from the Analytics API. It never reads conversation content.
